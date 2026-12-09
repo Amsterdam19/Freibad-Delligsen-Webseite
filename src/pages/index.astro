@@ -8,17 +8,51 @@ import MainLayout from "../layouts/MainLayout.astro";
 import Countdown from "components/Countdown.astro";
 import Sponsors from "components/Index/Sponsors.astro";
 import NewLogo from "components/NewLogo.astro";
+import BrutalButton from "components/BrutalButton.astro";
+import LongShadowText from "components/LongShadowText.astro";
+import { Icon } from "astro-icon/components";
 ---
 
 <MainLayout
     titel="Startseite Freibad Delligsen"
     description="Freibad Delligsen - Schwimmen in der Hilsmulde"
 >
-    <!-- 
-    <NewLogo/>-->
-    <LandingLogo slot="landingLogo">
-        <div id="quickLink">
-            <!--Erst 99 Tage vor Saisonstart 
+    <div
+        slot="landingLogo"
+        class="w-full py-8 full-width bg-base-100 min-h-[calc(100svh-6rem)] min-h-[calc(100vh-6rem)] sm:min-h-[calc(100svh-4rem)] sm:min-h-[calc(100vh-4rem)] content-center"
+    >
+        <div class="max-w-7xl px-4 mx-auto grid items-center justify-items-center 2xl:flex 2xl:justify-between flex-wrap gap-10 h-min">
+            <Icon
+                id="logoS"
+                name="MapSwimmingLogo"
+                style="width:clamp(13rem, 7.7959rem + 27.7551vw, 30rem);color:var(--color-primary);"
+            />
+            <!-- <div class="gradient-icon"></div>-->
+            <div class="grid gap-6">
+                <h1
+                    class="text-center 2xl:text-start"
+                    style="font-size: clamp(5rem, 3.4694rem + 8.1633vw, 10rem);"
+                >
+                    Freibad
+                    <br />
+                    Delligsen e.V.
+                </h1>
+                <div class="grid md:flex flex-wrap items-center gap-6 mt-6">
+                    <BrutalButton
+                        url="/veranstaltungen/#Midsommarnachts-Poolparty"
+                        classes="btn-primary"
+                        size="text-2xl!"
+                    >
+                        Midsommarnachts-Poolparty🥳
+                    </BrutalButton>
+                    <BrutalButton url="/mitglied" classes="btn-success">
+                        Vereinsmitglied werden
+                    </BrutalButton>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Erst 99 Tage vor Saisonstart 
             <Countdown
                 title="Saisonstart"
                 date="2026-05-29T18:00:00"
@@ -27,20 +61,6 @@ import NewLogo from "components/NewLogo.astro";
                 Die Saison startet am 29. Mai 2026.
             </Countdown>-->
             <!--<<Verlinkung href="/job" label="Ferienjob" classes="btn-secondary" /> -->
-            <Verlinkung
-                href="/veranstaltungen/#Midsommarnachts-Poolparty"
-                label="Midsommarnachts-Poolparty🥳"
-                classes="btn-primary"
-            />
-            <Verlinkung
-                href="/mitglied/"
-                label="Vereinsmitglied werden"
-                classes="btn-success"
-            />
-        </div>
-    </LandingLogo>
-    
-
     <Accordion />
     <!-- Beta
     <Sponsors />
@@ -56,7 +76,6 @@ import NewLogo from "components/NewLogo.astro";
         --indexBRadius: var(--border-radius);
     }
 
-
     #quickLink {
         display: flex;
         flex-wrap: wrap;
@@ -64,19 +83,24 @@ import NewLogo from "components/NewLogo.astro";
         margin-top: 30px;
         align-items: center;
         gap: 2rem 1rem;
-        transition: all 0.2s ease-in;
-        opacity: 0;
-        animation: 0.5s cubic-bezier(0, 0, 0.34, 0.96) 1s forwards slideup;
     }
 
-    @keyframes slideup {
-        from {
-            transform: translateY(100px);
-        }
+    .gradient-icon {
+        width: clamp(13rem, 7.7959rem + 27.7551vw, 30rem);
+        height: clamp(13rem, 7.7959rem + 27.7551vw, 30rem);
 
-        to {
-            transform: translateY(0);
-            opacity: 1;
-        }
+        /* 1. Dein gewünschter CSS-Farbverlauf */
+        background: linear-gradient(
+            135deg,
+            #fddc3d 0%,
+            #fdb708 40%,
+            #d52257 100%
+        );
+        background: var(--color-primary);
+        /* 2. Das SVG als Maske anwenden */
+        mask-image: url("/MapSwimming.svg");
+        mask-size: contain;
+        mask-repeat: no-repeat;
+        mask-position: center;
     }
 </style>

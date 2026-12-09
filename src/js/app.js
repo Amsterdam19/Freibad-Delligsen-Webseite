@@ -143,7 +143,7 @@ function init() {
   if (window.location.pathname === "/") {
     setTimeout(initAccordion, 1000);
     setTimeout(initOSM, 1000);
-    setTimeout(initKurse, 1000);
+    //setTimeout(initKurse, 1000);
   }
 }
 init();

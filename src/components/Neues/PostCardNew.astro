@@ -2,45 +2,48 @@
 import FormattedDate from "components/FormattedDate.astro";
 import BlogImage from "./BlogImage.astro";
 import { slugify } from "js/utils";
+import BrutalButton from "components/BrutalButton.astro";
 const { img, titel, pubDate, description, href } = Astro.props;
 ---
 
-<div class="card grid box-s-5 autoShow">
+<div class="card grid border border-neutral autoShow overflow-hidden">
     <figure>
         {
             img && (
                 <BlogImage
                     src={img}
                     alt={img}
-                    radius="none"
+                    radius="var(--radius-box) var(--radius-box) 0 0"
                     classes="w-full"
-                    transition:name={slugify(titel)+"-img"}
+                    transition:name={slugify(titel) + "-img"}
                 />
             )
         }
     </figure>
     <div class="card-body">
-        <h2 class="card-title text-2xl" transition:name={slugify(titel)+"-title"}>
+        <h2
+            class="card-title text-4xl font-light"
+            transition:name={slugify(titel) + "-title"}
+        >
             {titel}
         </h2>
-        <FormattedDate date={pubDate} transition:name={slugify(titel)+"-date"}/>
         <p>{description}</p>
-        <div class="card-actions justify-end">
-            <a href={href}>
-                <button class="btn btn-primary box-s-3"
-                    >
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        class="h-6 w-6"
-                        viewBox="0 -960 960 960"
-                        fill="currentColor"
-                        ><path
-                            d="M270-80q-45 0-77.5-30.5T160-186v-558q0-38 23.5-68t61.5-38l395-78v640l-379 76q-9 2-15 9.5t-6 16.5q0 11 9 18.5t21 7.5h450v-640h80v720H270Zm90-233 200-39v-478l-200 39v478Zm-80 16v-478l-15 3q-11 2-18 9.5t-7 18.5v457q5-2 10.5-3.5T261-293l19-4Zm-40-472v482-482Z"
-                        ></path></svg
-                    >Lesen
-                    </button
-                >
-            </a>
+        <div class="card-actions justify-between items-center">
+            <FormattedDate
+            date={pubDate}
+            transition:name={slugify(titel) + "-date"}
+        />
+            <BrutalButton url={href} classes="btn-primary" data-astro-prefetch
+                ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-6 w-6"
+                    viewBox="0 -960 960 960"
+                    fill="currentColor"
+                    ><path
+                        d="M270-80q-45 0-77.5-30.5T160-186v-558q0-38 23.5-68t61.5-38l395-78v640l-379 76q-9 2-15 9.5t-6 16.5q0 11 9 18.5t21 7.5h450v-640h80v720H270Zm90-233 200-39v-478l-200 39v478Zm-80 16v-478l-15 3q-11 2-18 9.5t-7 18.5v457q5-2 10.5-3.5T261-293l19-4Zm-40-472v482-482Z"
+                    ></path></svg
+                >Lesen</BrutalButton
+            >
         </div>
     </div>
 </div>
@@ -50,7 +53,6 @@ const { img, titel, pubDate, description, href } = Astro.props;
         grid-template-rows: 15rem auto;
         width: 100%;
         max-width: 25.6rem;
-    
     }
     .card-body {
         /*background-color: var(--card);*/

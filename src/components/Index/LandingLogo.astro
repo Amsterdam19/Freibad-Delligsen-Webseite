@@ -126,6 +126,8 @@ const { className } = Astro.props;
     </g>
   </svg>
    -->
+  <span>Freibad</span><br>
+  <span>Delligsen</span>
   <slot />
 </div>
 <style>
@@ -134,6 +136,12 @@ const { className } = Astro.props;
     --fill-accent: var(--primary);
     --fill-accent2: var(--accent);
   }
+
+  span {
+    font-size: clamp(4rem, 2.5rem + 8vw, 10rem);
+    line-height: clamp(4rem, 2.5rem + 8vw, 10rem);
+  }
+  
   div {
     width: 100%;
     height: minmax(55rem, 90vh);

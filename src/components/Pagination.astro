@@ -1,5 +1,6 @@
 ---
 // component imports
+import BrutalButton from "./BrutalButton.astro";
 import Link from "./Link.astro";
 import { Icon } from "astro-icon/components";
 
@@ -9,14 +10,8 @@ const next = currentPage < totalPage ? "" : "disabled";
 ---
 
 <nav aria-label="Blog pages">
-  <a role="button" class="btn box-s-3" disabled={prev === "disabled"} href={prevUrl}>
-    <Icon name="IcRoundArrowBack" height="24" width="24" />
-    Zurück</a
-  >
-  <a role="button" class="btn box-s-3" disabled={next === "disabled"} href={nextUrl}>
-    <Icon name="IcRoundArrowForward" height="24" width="24" />
-    Weiter</a
-  >
+  <BrutalButton classes="hover:bg-accent hover:text-accent-content" disabled={prev === "disabled"} url={prevUrl} ><Icon name="IcRoundArrowBack" height="24" width="24" />Zurück</BrutalButton>
+  <BrutalButton classes="hover:bg-accent hover:text-accent-content" disabled={next === "disabled"} url={nextUrl} >Weiter<Icon name="IcRoundArrowForward" height="24" width="24" /></BrutalButton>
 </nav>
 <p>Seite {currentPage} von {totalPage}</p>
 

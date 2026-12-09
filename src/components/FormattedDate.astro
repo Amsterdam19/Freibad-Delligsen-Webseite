@@ -7,7 +7,7 @@ export interface Props {
 const { date, ...props } = Astro.props;
 ---
 
-<span class="badge badge-accent badge-soft" {...props}>
+<span class="w-fit" {...props}>
 	<time datetime={date.toISOString()}>
 		<div>
 			<Icon name="IcRoundAccessTime" />

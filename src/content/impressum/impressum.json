@@ -1,0 +1,52 @@
+[
+  {
+    "index": 0,
+    "title": "Vereinsname",
+    "content": "Förderverein Freibad Delligsen e.V."
+  },
+  {
+    "index": 1,
+    "title": "Anschrift",
+    "content": "Postfach 1106, \n 31069 Delligsen"
+  },
+  {
+    "index": 2,
+    "title": "Telefon",
+    "content": "(0 51 87) 30 38 57"
+  },
+  {
+    "index": 3,
+    "title": "E-Mail",
+    "content": "foerderverein@freibad-delligsen.de"
+  },
+  {
+    "index": 4,
+    "title": "Registergericht",
+    "content": "Amtsgericht Holzminden"
+  },
+  {
+    "index": 5,
+    "title": "Registernummer",
+    "content": "VR 150503"
+  },
+  {
+    "index": 6,
+    "title": "1. Vorsitzender",
+    "content": "Dirk Löwe"
+  },
+  {
+    "index": 7,
+    "title": "2. Vorsitzender",
+    "content": "Ingo Käse"
+  },
+  {
+    "index": 8,
+    "title": "Kassenwart",
+    "content": "Achim Seidel"
+  },
+  {
+    "index": 9,
+    "title": "Schriftführerin",
+    "content": "Katrin Feichtinger"
+  }
+]

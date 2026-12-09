@@ -1,26 +1,8 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
-@plugin "daisyui/theme" {
-  name: "light";
-  default: true;
-  prefersdark: false;
-  color-scheme: light; 
 
-  --color-primary: #235fa4;
-  --color-secondary: #A259FF;
-  --color-accent: #de1a65;
-  --color-neutral: #E8EFF7;
-  --color-base-100: #F9F5F2;
-  --color-info: #5293dd;
-  --color-success: #a6ec35;
-  --color-warning: #faa513;
-  --color-error: #e11d48;
-  --radius-box: 1rem;
-  --radius-field: 0.75rem;
-}
-
-:root {
+.rooter {
   --navbar-height: 7rem;
   --test: hsla(216, 86%, 36%, 0.932);
   --test2: hsl(44.56, 81.93%, 67.45%);
@@ -94,6 +76,86 @@
     inset 0 -120px 120px -100px black;
 }
 
+@plugin "daisyui/theme" {
+  name: "winter";
+  default: true;
+  prefersdark: false;
+  color-scheme: "light";
+  --color-base-100: oklch(100% 0 0);
+  --color-base-200: oklch(97.466% 0.011 259.822);
+  --color-base-300: oklch(93.268% 0.016 262.751);
+  --color-base-content: oklch(0% 0 0);
+  --color-primary: oklch(37% 0.146 265.522);
+  --color-primary-content: oklch(97% 0.014 254.604);
+  --color-secondary: oklch(93% 0.032 255.585);
+  --color-secondary-content: oklch(28% 0.091 267.935);
+  --color-accent: #ff90e8;
+  --color-accent-content: oklch(11.988% 0.038 335.171);
+  --color-neutral: oklch(20% 0.042 265.755);
+  --color-neutral-content: oklch(100% 0 0);
+  --color-info: oklch(88% 0.059 254.128);
+  --color-info-content: oklch(17.625% 0.017 214.515);
+  --color-success: oklch(90% 0.093 164.15);
+  --color-success-content: oklch(16.098% 0.015 197.823);
+  --color-warning: oklch(83% 0.128 66.29);
+  --color-warning-content: oklch(17.834% 0.009 71.47);
+  --color-error: oklch(70% 0.191 22.216);
+  --color-error-content: oklch(14.618% 0.022 20.076);
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 1.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "dracula";
+  default: false;
+  prefersdark: true;
+  color-scheme: "dark";
+  --color-base-100: oklch(27% 0.041 260.031);
+  --color-base-200: oklch(20% 0.042 265.755);
+  --color-base-300: oklch(12% 0.042 264.695);
+  --color-base-300: oklch(0% 0 0);
+  --color-base-content: oklch(97.747% 0.007 106.545);
+  --color-primary: oklch(48% 0.243 264.376);
+  --color-primary-content: oklch(97% 0.014 254.604);
+  --color-secondary: oklch(74.202% 0.148 301.883);
+  --color-secondary-content: oklch(14.84% 0.029 301.883);
+  --color-accent: #ff90e8;
+  --color-accent-content: oklch(16.678% 0.024 66.558);
+  --color-neutral: oklch(37% 0.044 257.287);
+  --color-neutral-content: oklch(98% 0.003 247.858);
+  --color-info: oklch(88% 0.059 254.128);
+  --color-info-content: oklch(17.652% 0.018 212.846);
+  --color-success: oklch(84% 0.143 164.978);
+  --color-success-content: oklch(17.419% 0.043 148.024);
+  --color-warning: oklch(83% 0.128 66.29);
+  --color-warning-content: oklch(19.106% 0.026 112.757);
+  --color-error: oklch(68.22% 0.206 24.43);
+  --color-error-content: oklch(13.644% 0.041 24.43);
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --breakpoint-2xl: 80rem;
+}
+
+
+:root {
+    @apply motion-reduce:transition-none! motion-reduce:hover:transform-none!;
+}
+
 @media screen and (max-width:500px) {
   :root {
     --navbar-height: 3rem;
@@ -105,6 +167,24 @@
   src: url("/fonts/Monteserrat/Montserrat-VariableFont_wght.ttf");
   font-display: swap;
 }
+@font-face {
+  font-family: "League_Gothic";
+  src: url("/fonts/League_Gothic/LeagueGothic-Regular-VariableFont_wdth.ttf");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Karla";
+  src: url("/fonts/Karla/Karla-VariableFont_wght.ttf");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Karla_Italic";
+  src: url("/fonts/Karla/Karla-Italic-VariableFont_wght.ttf");
+  font-display: swap;
+}
+
 @font-face {
   font-family: "Work_Sans";
   src: url("/fonts/Work_Sans/WorkSans-VariableFont_wght.ttf");
@@ -122,10 +202,21 @@
     margin: 0px;
     padding: 0px;
     box-sizing: border-box;
-    font-family: "Work_Sans";
+    font-family: "Karla";
     line-height: 1.75rem;
   }
+
+  h1, h2, h3 {
+    font-family: "League_Gothic";
+  }
+  a {
+    text-decoration: underline;
+  }
 }
+
+.league {
+    font-family: "League_Gothic";
+  }
 
 html {
   background-color: var(--background);
@@ -174,8 +265,10 @@ svg {
 }
 
 article img {
-  border-radius: var(--border-radius);
-  margin-block: .5rem;
+  @apply -mx-4 sm:mx-0 max-w-[calc(100%_+_2rem)] border border-neutral sm:max-w-full my-2 rounded-box ;
+}
+article p:has(> img) {
+  @apply md:px-8;
 }
 
 body {
@@ -328,3 +421,5 @@ article > p:has(img) {
     transform: translateY(0);
   }
 }
+
+/*DaisyUI-Anpassungen*/

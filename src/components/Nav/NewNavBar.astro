@@ -1,0 +1,243 @@
+---
+const pathname = new URL(Astro.request.url).pathname;
+const currentPath = pathname.split("/");
+
+const mainLinks = [
+    {
+        title: "Öffungszeiten",
+        url: "/zeiten",
+    },
+    {
+        title: "Eintrittspreise",
+        url: "/preise",
+    },
+];
+const moreLinks = [
+    {
+        title: "Veranstaltungen",
+        url: "/veranstaltungen",
+    },
+    {
+        title: "Blog",
+        url: "/neues",
+    },
+    {
+        title: "Galerie",
+        url: "/galerie",
+    },
+];
+---
+
+<div
+    class="navbar bg-base-100 full-width flex! justify-between border-b border-black p-0 min-h-20 text-lg"
+>
+    <div class="navbar-start w-auto pr-2">
+        <a
+            data-astro-prefetch
+            href="/"
+            class="font-bold pl-4 text-xl h-full min-h-20 active:bg-base-content/10 content-center league"
+            >Freibad Delligsen e.V.</a
+        >
+    </div>
+    <div class="navbar-end w-auto h-full">
+        <div class="flex lg:hidden h-full">
+            <button
+                class="border-l border-neutral min-h-20 h-full content-center rounded-none hover:bg-accent hover:text-accent-content active:opacity-80 transition-opacity lg:hidden px-4"
+                id="mobileBtn"
+                popovertarget="mobile-popover"
+                style="anchor-name:--mobile-anchor"
+                aria-label="Menü öffnen"
+                aria-controls="mobile-popover"
+            >
+                <svg
+                    class="ham hamRotate ham8 min-w-8"
+                    viewBox="0 0 100 100"
+                    width="2rem"
+                >
+                    <path
+                        class="line top"
+                        d="m 30,33 h 40 c 3.722839,0 7.5,3.126468 7.5,8.578427 0,5.451959 -2.727029,8.421573 -7.5,8.421573 h -20"
+                    ></path>
+                    <path class="line middle" d="m 30,50 h 40"></path>
+                    <path
+                        class="line bottom"
+                        d="m 70,67 h -40 c 0,0 -7.5,-0.802118 -7.5,-8.365747 0,-7.563629 7.5,-8.634253 7.5,-8.634253 h 20"
+                    ></path>
+                </svg>
+            </button>
+            <div
+                class="dropdown menu p-0 mt-px"
+                popover
+                id="mobile-popover"
+                style="position-anchor:--mobile-anchor"
+            >
+                <ul
+                    class="w-svw md:max-w-100 text-lg! border border-t-0 border-neutral bg-neutral grid gap-px rounded-none"
+                >
+                    {
+                        mainLinks.concat(moreLinks).map((link) => (
+                            <li class="bg-base-100">
+                                <a
+                                    data-astro-prefetch
+                                    href={link.url}
+                                    class:list={[
+                                        "p-4 rounded-none text-lg",
+                                        currentPath?.[1] ===
+                                            link.url.split("/")?.[1] &&
+                                            "active-side-link",
+                                    ]}
+                                >
+                                    {link.title}
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </div>
+        </div>
+        <ul
+            class="menu menu-horizontal p-0 h-full hidden lg:flex text-lg gap-2 items-center"
+        >
+            {
+                mainLinks.map((link) => (
+                    <li class="relative z-10">
+                        <a
+                            data-astro-prefetch
+                            href={link.url}
+                            class:list={[
+                                "rounded-full lg-item active:text-neutral",
+                                currentPath?.[1] === link.url.split("/")?.[1] &&
+                                    "active-main-link",
+                            ]}
+                        >
+                            {link.title}
+                        </a>
+                    </li>
+                ))
+            }
+
+            <li class="h-full grid content-center">
+                <details>
+                    <summary
+                        class="border-l border-neutral min-h-20 h-full content-center rounded-none hover:bg-accent hover:text-accent-content active:opacity-90"
+                        >Mehr</summary
+                    >
+                    <ul
+                        class="bg-neutral z-1 p-0 mt-px border-x border-b border-neutral rounded-t-none grid gap-px rounded-none"
+                    >
+                        {
+                            moreLinks.map((link) => (
+                                <li class="bg-base-100">
+                                    <a
+                                        data-astro-prefetch
+                                        href={link.url}
+                                        class:list={[
+                                            "rounded-none text-lg px-2 py-4",
+                                            currentPath?.[1] ===
+                                                link.url.split("/")?.[1] &&
+                                                "active-more-link",
+                                        ]}
+                                    >
+                                        {link.title}
+                                    </a>
+                                </li>
+                            ))
+                        }
+                    </ul>
+                </details>
+            </li>
+        </ul>
+        <a
+            class="h-full bg-neutral text-neutral-content hover:bg-accent hover:text-accent-content transition-colors content-center px-4 text-center"
+            href="/mitglied/">Mitglied werden</a
+        >
+    </div>
+</div>
+
+<style>
+    .navbar a {
+        text-decoration: none;
+    }
+    .league {
+        font-size: clamp(2rem, 1.8469rem + 0.8163vw, 2.5rem);
+    }
+
+    .lg-item {
+        position: relative;
+    }
+    .lg-item {
+        background: none !important;
+    }
+    .lg-item::after {
+        content: "";
+        border: 1px var(--color-neutral) solid;
+        border-radius: 9999px;
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        opacity: 0;
+        transition: opacity 0.1s ease-in;
+    }
+
+    .lg-item:hover::after {
+        opacity: 1;
+    }
+
+    .active-more-link,
+    .active-main-link,
+    .active-side-link {
+        background-color: var(--color-neutral) !important;
+        color: var(--color-neutral-content);
+    }
+    .ham {
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 400ms;
+        -moz-user-select: none;
+        -webkit-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+    }
+    #mobileBtn:has(+ #mobile-popover:popover-open) .hamRotate {
+        transform: rotate(45deg);
+    }
+
+    .line {
+        fill: none;
+        transition:
+            stroke-dasharray 400ms,
+            stroke-dashoffset 400ms;
+        stroke: var(--color-base-content);
+        stroke-width: 5.5;
+        stroke-linecap: round;
+    }
+    .ham8 .top {
+        stroke-dasharray: 40 160;
+    }
+    .ham8 .middle {
+        stroke-dasharray: 40 142;
+        transform-origin: 50%;
+        transition: transform 400ms;
+    }
+    .ham8 .bottom {
+        stroke-dasharray: 40 85;
+        transform-origin: 50%;
+        transition:
+            transform 400ms,
+            stroke-dashoffset 400ms;
+    }
+    #mobileBtn:has(+ #mobile-popover:popover-open) .top {
+        stroke-dashoffset: -64px;
+    }
+    #mobileBtn:has(+ #mobile-popover:popover-open) .middle {
+        //stroke-dashoffset: -20px;
+        transform: rotate(90deg);
+    }
+    #mobileBtn:has(+ #mobile-popover:popover-open) .bottom {
+        stroke-dashoffset: -64px;
+    }
+    #mobileBtn:has(+ #mobile-popover:popover-open) {
+        color: var(--color-accent-content);
+        background-color: var(--color-accent);
+    }
+</style>

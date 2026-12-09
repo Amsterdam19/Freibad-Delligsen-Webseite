@@ -1,48 +1,63 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
-import ImpressumGrid from "../components/impressum/ImpressumGrid.astro";
-import GridItem from "../components/impressum/GridItem.astro";
-import LizenzenGrid from "../components/impressum/LizenzenGrid.astro";
 import Grid from "../components/Grid.astro";
+
+import impressumData from "@content/impressum/impressum.json";
+import lizenzenData from "@content/impressum/lizenzen.json";
+import { Icon } from "astro-icon/components";
+
+const sortedData = impressumData.sort((a, b) => a.index - b.index);
+const sortedLicences = lizenzenData.sort((a, b) => a.index - b.index);
 ---
 
 <MainLayout titel="Impressum" description="Impressum des Freibad Delligsens">
-    <Grid titel="Impressum" ></Grid>
-    <ImpressumGrid titel="Impressum">
-        <div slot="left">
-            <GridItem
-                titel="Vereinsname"
-                content="Förderverein Freibad Delligsen e.V."
-            />
-            <GridItem
-                titel="Anschrift"
-                content="Postfach 1106, \n 31069 Delligsen"
-            />
-            <GridItem titel="Telefon" content="(0 51 87) 30 38 57" />
-            <GridItem
-                titel="E-Mail"
-                content="foerderverein@freibad-delligsen.de"
-            />
-            <GridItem
-                titel="Registergericht"
-                content="Amtsgericht Holzminden"
-            />
-            <GridItem titel="Registernummer" content="VR 150503" />
+    <Grid titel="Impressum" classes="grid-cols-[1fr]!">
+        <ul class="card grid md:grid-flow-col md:grid-rows-6 md:grid-cols-2 gap-6 p-6 border border-neutral bg-base-100">
+            {sortedData.map((item) => (
+                <li
+                    class="grid-item sm:grid"
+                    style="grid-template-columns: 1fr 1fr;"
+                >
+                    <h4 class="font-bold">{item.title}:</h4>
+                    <p>{item.content}</p>
+                </li>
+            ))}
+        </ul>
+        <div class="grid card border border-neutral bg-base-100 p-6 gap-8">
+            <h2 class="text-4xl">Lizenzen</h2>
+            <ul class="grid gap-6">
+                {sortedLicences.map((item) => (
+                    <li class="grid gap-4" style="grid-template-columns: 1fr auto;">
+                        <h4 class="font-bold">{item.title}</h4>
+                        <div class="flex gap-2">
+                            <div class="tooltip tooltip-primary" data-tip="Webseite">
+                            <a href={item.url} aria-label="Website">
+                                <Icon name="IcRoundPublic" />
+                            </a>
+                            </div>
+                            <div class="tooltip tooltip-secondary" data-tip="Lizenz">
+                            <a href={item.license} aria-label="Lizenz">
+                                <Icon name="IcRoundGavel" />
+                            </a></div>
+                            <div class="tooltip tooltip-accent" data-tip="Quellcode">
+                            <a href={item.git} aria-label="Quellcode">
+                                <Icon name="github" />
+                            </a></div>
+                        </div>
+                    </li>
+                ))}
+            </ul>
         </div>
-        <div slot="right">
-            <GridItem titel="1. Vorsitzender" content="Dirk Löwe" />
-            <GridItem titel="2. Vorsitzender" content="Ingo Käse" />
-            <GridItem titel="Kassenwart" content="Achim Seidel" />
-            <GridItem titel="Schriftführerin" content="Katrin Feichtinger" />
-        </div>
-    </ImpressumGrid>
-    <LizenzenGrid />
+    </Grid>
 </MainLayout>
-
 <style>
-    @reference "tailwindcss";
-    
-    div {
-        @apply grid gap-7;
+    @media screen and (max-width: 500px) {
+        .grid-item {
+            grid-template-columns: 1fr;
+        }
     }
+    [data-icon] {
+    height: 2rem;
+    width: 2rem;
+  }
 </style>

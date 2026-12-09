@@ -5,7 +5,7 @@ const { classes, ...props } = Astro.props;
 ---
 
 <footer
-    class:list={["footer md:footer-horizontal bg-base-200 text-base-content p-10 mt-8", classes]}
+    class:list={["footer md:footer-horizontal bg-neutral text-neutral-content p-10 mt-8", classes]}
     {...props}
 >
     <aside class="justify-center">
@@ -24,7 +24,7 @@ const { classes, ...props } = Astro.props;
         </p>
     </aside>
     <nav>
-        <h6 class="mb-2 font-bold uppercase">Informationen</h6>
+        <span class="mb-2 text-lg font-bold uppercase">Informationen</span>
         <a class="link link-hover" href="/ueber/">&Uuml;ber unsere Geschichte</a
         >
         <a class="link link-hover" href="/impressum/">Impressum</a>
@@ -35,15 +35,15 @@ const { classes, ...props } = Astro.props;
         >
     </nav>
     <nav>
-        <h6 class="mb-2 font-bold uppercase">Unterstützen</h6>
+        <span class="mb-2 text-lg font-bold uppercase">Unterstützen</span>
         <a class="link link-hover" href="/mitglied/">Vereinsmitglied werden</a>
         <a class="link link-hover" href="/job/">Ferienjob</a>
     </nav>
     <nav>
-        <h6 class="mb-2 font-bold uppercase">Soziale Medien</h6>
+        <span class="mb-2 text-lg font-bold uppercase">Soziale Medien</span>
         <div class="grid grid-flow-col gap-4">
             <a class="a" href="/rss/" aria-label="Folgt uns via RSS"
-                ><div class="tooltip tooltip-bottom tooltip-primary" data-tip="RSS">
+                ><div class="tooltip tooltip-bottom tooltip-accent" data-tip="RSS">
                     <Icon name="IcRoundRssFeed" width="24" height="24" />
                 </div>
             </a>
@@ -52,7 +52,7 @@ const { classes, ...props } = Astro.props;
                 target="_blank"
                 href="https://www.instagram.com/freibad_delligsen/"
                 aria-label="Folgt uns auf Instagram"
-                ><div class="tooltip tooltip-bottom tooltip-primary" data-tip="Instagram">
+                ><div class="tooltip tooltip-bottom tooltip-accent" data-tip="Instagram">
                     <Icon name="instagram" width="24" height="24" />
                 </div>
             </a>
@@ -61,11 +61,11 @@ const { classes, ...props } = Astro.props;
                 target="_blank"
                 href="https://www.facebook.com/Freibad.Delligsen/"
                 aria-label="Folgt uns auf Facebook"
-                ><div class="tooltip tooltip-bottom tooltip-primary" data-tip="Facebook">
+                ><div class="tooltip tooltip-bottom tooltip-accent" data-tip="Facebook">
                     <Icon name="facebook" width="24" height="24" />
                 </div>
             </a>
         </div>
     </nav>
 </footer>
-<p class="text-center">© Förderverein Freibad Delligsen</p>
+<p class="text-center bg-neutral text-neutral-content">© Förderverein Freibad Delligsen</p>

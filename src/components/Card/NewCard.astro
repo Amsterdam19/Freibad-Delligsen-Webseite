@@ -1,0 +1,92 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+    card: {
+        title: string;
+        color: string;
+        icon: string;
+        badge_top: string | null;
+        badge_bottom: string | null;
+        badge_bottom_link: string | null;
+        content: { label: string; value: string }[];
+    };
+}
+
+const { card } = Astro.props;
+---
+
+<div
+    class="card tint-background w-full border border-neutral overflow-y-hidden min-h-80"
+    style={"--color-tint:" + card.color}
+>
+    <div class="card-body p-0">
+        <h2 class="card-title p-6 flex justify-between flex-wrap">
+            {card.title}{
+                card.badge_top ? (
+                    <span class="badge badge-primary border-0">
+                        {card.badge_top}
+                    </span>
+                ) : (
+                    <span class="badge bg-transparent border-0" />
+                )
+            }
+        </h2>
+        <ul class="bg-neutral grid gap-px">
+            {
+                card.content.map((item) => (
+                    <li class="flex justify-between tint-background px-6 py-2">
+                        <div>{item.label}</div>
+                        <div class="w-20 text-end">{item.value}</div>
+                    </li>
+                ))
+            }
+        </ul>
+        {
+            card.badge_bottom && (
+                <div class="card-actions justify-end p-6">
+                    <div class="badge badge-outline h-auto box-s-1 bg-base-100 text-base-content">
+                        {card.badge_bottom_link ? (
+                            <a
+                                slot="badge_bottom"
+                                class="flex gap-2"
+                                target="_blank"
+                                href={card.badge_bottom_link}
+                            >
+                                <Icon name="IcRoundLink" class="w-[1.5em]"/>
+                                {card.badge_bottom}
+                            </a>
+                        ) : (
+                            card.badge_bottom
+                        )}
+                    </div>
+                </div>
+            )
+        }
+        <slot name="badge_bottom" />
+    </div>
+</div>
+<style>
+    .card-title {
+        font-size: clamp(2rem, 1.6939rem + 1.6327vw, 3rem);
+    }
+
+    .tint-background {
+        --base-bg-color: var(--color-base-100);
+        background-color: color-mix(
+            in oklab,
+            var(--base-bg-color) 20%,
+            var(--color-tint)
+        );
+    }
+    @media (prefers-color-scheme: dark) {
+        .tint-background {
+            --base-bg-color: black;
+            background-color: color-mix(
+            in oklab,
+            var(--base-bg-color) 40%,
+            var(--color-tint)
+        );
+        }
+    }
+</style>

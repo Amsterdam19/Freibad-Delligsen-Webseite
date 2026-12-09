@@ -22,7 +22,7 @@ export async function getStaticPaths({ paginate }) {
 const { page } = Astro.props;
 ---
 
-<MainLayout titel="Neuigkeiten" description="Neuigkeiten im Freibad Delligsen">
+<MainLayout titel="Neuigkeiten" description="Neuigkeiten im Freibad Delligsen" animate={false}>
 	<Grid titel="Neuigkeiten" class="transition-main">
 		{
 			page.data.map((post) => ( 

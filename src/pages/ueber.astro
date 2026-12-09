@@ -1,6 +1,7 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
 import BlogImage from "../components/Neues/BlogImage.astro";
+import Grid from "components/Grid.astro";
 
 //Images
 import historischeAnsicht from "@assets/images/galerie/3701.jpg";
@@ -10,8 +11,8 @@ import historischeAnsicht from "@assets/images/galerie/3701.jpg";
     titel="Über"
     description="(historische) Geschichte des Freibad Delligsens"
 >
-    <div>
-        <h1>Wir über uns</h1>
+<Grid titel="Wir über uns" classes="grid-cols-[1fr]!">
+    <div class="max-w-200">
         <p>
             Der Förderverein Freibad Delligsen e.V. wurde im Jahr 2003
             gegründet. Zweck des Vereins ist die Förderung des Erhalts und der
@@ -86,23 +87,11 @@ import historischeAnsicht from "@assets/images/galerie/3701.jpg";
             des Bades aus dem Dornröschenschlaf zu überzeugen.
         </p>
     </div>
+</Grid>
 </MainLayout>
 <style>
     div {
         display: grid;
         gap: 2.5rem;
-        color: var(--text);
-        max-width: 800px;
-        margin-inline: auto;
-    }
-
-    h1 {
-        font-weight: 600;
-        margin-block: 1rem;
-        font-size: clamp(1.7rem, 1.4551rem + 1.3061vw, 2.5rem);
-    }
-
-    p {
-        text-align: justify;
     }
 </style>

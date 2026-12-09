@@ -1,0 +1,33 @@
+[
+  {
+    "index": 0,
+    "title": "Astro",
+    "url": "https://astro.build/",
+    "license": "https://github.com/withastro/astro/blob/main/LICENSE",
+    "git": "https://github.com/withastro/astro"
+  },{
+    "index": 1,
+    "title": "Material Icons / Material Symbols",
+    "url": "https://fonts.google.com/icons",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+    "git": "https://github.com/google/material-design-icons"
+  },{
+    "index": 2,
+    "title": "Open Street Map",
+    "url": "Open Street Map",
+    "license": "https://opendatacommons.org/licenses/odbl/",
+    "git": "https://github.com/openstreetmap"
+  },{
+    "index": 0,
+    "title": "League Gothic (Überschriften)",
+    "url": "https://fonts.google.com/specimen/League+Gothic",
+    "license": "https://openfontlicense.org/open-font-license-official-text/",
+    "git": "https://github.com/theleagueof/league-gothic"
+  },{
+    "index": 0,
+    "title": "Karla (Text)",
+    "url": "https://fonts.google.com/specimen/Karla",
+    "license": "https://openfontlicense.org/open-font-license-official-text/",
+    "git": "https://github.com/googlefonts/karla"
+  }  
+]

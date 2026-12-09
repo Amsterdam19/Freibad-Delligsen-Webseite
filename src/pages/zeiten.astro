@@ -11,6 +11,11 @@ import { getCollection } from "astro:content";
 const zeiten = (await getCollection("zeiten")).sort(
     (a, b) => a.data.index - b.data.index,
 );
+
+import timeData from '@content/zeiten/Zeiten.json';         // Import der Daten
+import NewCard from "components/Card/NewCard.astro";
+
+const sortedTimes = timeData.sort((a, b) => a.index - b.index);
 ---
 
 <MainLayout
@@ -49,6 +54,10 @@ const zeiten = (await getCollection("zeiten")).sort(
             Am 9. und 10. Juni ist die Öffnungszeit von 15-20 Uhr.
             </Banner> 
         </div> -->
+        {sortedTimes.map((card) => (
+            <NewCard card={card}/>
+        ))}
+        <!-- 
         {
             zeiten.map((zeit) => (
                 <PreiseCard
@@ -66,7 +75,7 @@ const zeiten = (await getCollection("zeiten")).sort(
                     pos3_num={zeit.data.pos3_num}
                 />
             ))
-        }
+        }-->
     </Grid>
 </MainLayout>
 

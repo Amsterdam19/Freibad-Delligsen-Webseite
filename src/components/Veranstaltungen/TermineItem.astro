@@ -64,12 +64,11 @@ const newId = sanitizeId(id ? id : titel);
         >
     </div>
     <div
-        class:list={["timeline-box", "box-s-5", "mb-10!", index % 2
+        class:list={["timeline-box", "border border-neutral text-[1rem]", "mb-10!", "bg-base-100", index % 2
             ? "timeline-end rounded-tl-none"
             : "timeline-start md:text-end rounded-tr-none"]}
-        style="background-color: white;"
     >
-        <div class:list={["badge badge-soft gap-2 text-lg py-3 my-4", colorDaisy[index % colorDaisy.length]]} style={`color: color-mix(in oklab, ${colorArray[index % colorArray.length]}  60%, black);`}>
+        <div class:list={["badge gap-2 text-lg py-3 my-4 rounded-full", colorDaisy[index % colorDaisy.length]]} style={`border: 3px ${colorArray[index % colorArray.length]} solid;`}>
             <time class="font-mono">{date}</time>
         </div>
         <div class="text-3xl font-semibold hyphens-auto text-balance">{titel}</div>

@@ -1,0 +1,58 @@
+---
+interface Props {
+    url?: string;
+    click?: string;
+    size?: string;
+    classes?: string;
+    disabled?: string;
+    target?: string;
+}
+const { url, click, size, classes, disabled = false, target } = Astro.props as Props;
+---
+
+<div class:list={["relative inline-block btn-container", disabled&&"opacity-50"]}>
+    <div class:list={["btn p-2 absolute inset-0 bg-black border-2 border-black transition-none h-auto", size, disabled&&"pointer-events-none"]}></div>
+    {
+        url ? (
+            <a
+                href={url}
+                role="button"
+                disabled={disabled}
+                target={target}
+                class:list={[
+                    "w-full btn relative text-lg p-2 border-2 border-black transition-transform ease-in-out active:translate-0 active:shadow-none no-underline h-auto",
+                    classes,
+                    size,
+                ]}
+            >
+                <slot />
+            </a>
+        ) : (
+            <button
+                disabled={disabled}
+                onclick={click}
+                class:list={[
+                    "w-full btn relative text-lg p-2 border-2 border-black transition-transform ease-in-out active:translate-0 active:shadow-none disabled:pointer-events-none disabled:bg-base-300 disabled:text-base-content h-auto",
+                    classes,
+                    size,
+                ]}
+            >
+                <slot />
+            </button>
+        )
+    }
+</div>
+
+<style>
+    .btn-container {
+        --button-hover-offset: -0.25rem;
+        --color-black: black;
+    }
+
+    @media not (prefers-reduced-motion: reduce) {
+    .btn-container:hover a:not(:disabled),
+    .btn-container:hover button:not(:disabled) {
+        transform: translate(var(--button-hover-offset), var(--button-hover-offset));
+    }
+}
+</style>

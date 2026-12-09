@@ -1,79 +1,26 @@
 ---
-const { titel } = Astro.props;
+const { titel, classes } = Astro.props;
 ---
 <h1 class="transition-fade-title">{titel}</h1>
-<div class="contentGrid transition-fade-content">
+<div class:list={["contentGrid transition-fade-content w-full h-full grid", classes]}>
   <slot />
 </div>
 
 <style>
-  @media screen and (min-width: 1270px) {
-    /* Define a transition duration during page visits */
-    html.is-changing .transition-fade-title {
-      transition: all 0.25s;
-      transform: translateX(0);
-      opacity: 1;
-    }
-    html.is-changing .transition-fade-content {
-      transition: all 0.25s;
-      transform: translateX(0);
-      opacity: 1;
-    }
-
-    /* Define the styles for the unloaded pages */
-    html.is-animating .transition-fade-title {
-      transform: translateX(-50px);
-      opacity: 0;
-    }
-    html.is-animating .transition-fade-content {
-      transform: translateX(50px);
-      opacity: 0;
-    }
-  }
-
-  /*fadeIn*/
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
 
   h1 {
-    width: fit-content;
-    height: fit-content;
-    font-size: clamp(2rem, 1.4551rem + 1.3061vw, 2.5rem);
+    font-size: clamp(3rem, 2.3878rem + 3.2653vw, 5rem);
     font-weight: 600;
-    margin-bottom: 2rem;
+    margin-bottom: 4rem;
   }
   .contentGrid {
     grid-area: content;
-    width: 100%;
-    height: 100%;
-    display: flex;
     gap: 1rem 1.5rem;
-    flex-wrap: wrap;
+    grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
   }
-  @media screen and (max-width: 1430px) {
-    .grid {
+  @media screen and (max-width: 500px) {
+    .contentGrid {
       grid-template-columns: 1fr;
-      grid-template-rows: auto auto;
-      grid-template-areas: "titel" "content";
-      gap: 2rem;
-    }
-  }
-  @media screen and (max-width: 800px) {
-    .grid {
-      grid-template-columns: 1fr;
-      justify-items: center;
-    }
-    h1 {
-      text-align: center;
     }
   }
 </style>

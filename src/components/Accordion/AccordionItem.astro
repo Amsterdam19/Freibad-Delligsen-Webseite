@@ -4,14 +4,14 @@ import { Picture } from 'astro:assets';
 const { src, icon, label, active, width } = Astro.props;
 ---
 
-<div class={"accordion-panel box-s-5 " + active}>
+<div class={"accordion-panel border border-neutral " + active}>
   <h2>
     <button
       class="accordion-trigger"
       aria-controls="panel1-content"
       aria-expanded="true"
     >
-      <Icon class="accordion-icon box-s-3" name={icon} />
+      <Icon class="accordion-icon border border-neutral bg-base-100" name={icon} />
       <span class="accordion-title" id="panel1-title">{label}</span>
     </button>
   </h2>
@@ -87,7 +87,7 @@ const { src, icon, label, active, width } = Astro.props;
   .accordion-title {
     font-size: 1.5rem;
     font-weight: 700;
-    color: color-mix(in oklab, var(--background) 10%, white);
+    color: white;
     position: relative;
     isolation: isolate;
     height: calc(24px + 0.75rem * 2);
@@ -144,7 +144,6 @@ const { src, icon, label, active, width } = Astro.props;
 
   .accordion-icon {
     color: var(--_panel-color);
-    background: var(--background);
     width: var(--_button-size);
     aspect-ratio: 1 / 1;
     padding: 0.75rem;

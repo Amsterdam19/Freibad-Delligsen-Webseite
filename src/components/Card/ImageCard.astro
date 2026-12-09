@@ -1,13 +1,14 @@
 ---
 import { getImage } from "astro:assets";
 import { Icon } from "astro-icon/components";
+import BrutalButton from "components/BrutalButton.astro";
 
 const { img, title, id, classes } = Astro.props;
 const optimizedImg = await getImage({src: img, format: 'avif'})
 ---
 
 <div
-    class:list={["card", "box-s-5", classes]}
+    class:list={["card", "border", "border-neutral", "rounded-box", classes]}
     style={`background-image: url(${optimizedImg.src});`}
     onclick={`${id}.showModal()`}
 >
@@ -15,20 +16,15 @@ const optimizedImg = await getImage({src: img, format: 'avif'})
         <div class="modal-box w-auto">
             <img class="rounded-xl" src={optimizedImg.src} />
             <div class="modal-action justify-between gap-3 flex-wrap w-full">
-                <h2>{title}</h2>
-                <div class="flex gap-3">
-                    <a
-                        role="button"
-                        class="btn btn-primary box-s-3"
-                        href={img.src}
-                        target="_blank"
-                    >
+                <h2 class="text-4xl">{title}</h2>
+                <div class="flex flex-wrap gap-3">
+                    <BrutalButton classes="btn-primary" url={img.src} target="_blank">
                         <Icon name="IcRoundOpenInNew" height="24" width="24" /> Datei
                         öffnen
-                    </a>
+                    </BrutalButton>
                     <form method="dialog">
                         <!-- if there is a button, it will close the modal -->
-                        <button class="btn box-s-3">Schließen</button>
+                         <BrutalButton>Schließen</BrutalButton>
                     </form>
                 </div>
             </div>
@@ -45,13 +41,7 @@ const optimizedImg = await getImage({src: img, format: 'avif'})
         display: grid;
         justify-items: center;
     }
-    h2 {
-        color: var(--text);
-        font-size: 1.9rem;
-        font-weight: 600;
-    }
     .card {
-        border-radius: 1rem;
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;

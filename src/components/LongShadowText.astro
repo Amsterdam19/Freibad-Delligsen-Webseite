@@ -1,0 +1,65 @@
+---
+interface Props {
+  text?: string;
+  steps?: number;
+  startColor?: string;
+  endColor?: string;
+}
+
+const { 
+  text = "WETTEN DASS..?", 
+  steps = 180,
+  startColor = "#fee245",
+  endColor = "#ee3073"
+} = Astro.props;
+
+// Wandelt einen Hex-String (z.B. "#ff8800") in ein Zahlen-Array [255, 136, 0] um
+function hexToRgb(hex: string): [number, number, number] {
+  const cleanHex = hex.replace("#", "");
+  const bigint = parseInt(cleanHex, 16);
+  const r = (bigint >> 16) & 255;
+  const g = (bigint >> 8) & 255;
+  const b = bigint & 255;
+  return [r, g, b];
+}
+
+const startRgb = hexToRgb(startColor);
+const endRgb = hexToRgb(endColor);
+
+const shadows: string[] = [];
+
+for (let i = 1; i <= steps; i++) {
+  const ratio = i / steps;
+  
+  // Jetzt wird mit echten Zahlen (startRgb[0] = 255) gerechnet
+  const r = Math.round(startRgb[0] + (endRgb[0] - startRgb[0]) * ratio);
+  const g = Math.round(startRgb[1] + (endRgb[1] - startRgb[1]) * ratio);
+  const b = Math.round(startRgb[2] + (endRgb[2] - startRgb[2]) * ratio);
+  
+  shadows.push(`${-i}px ${i}px 0px rgb(${r}, ${g}, ${b})`);
+}
+
+const textShadowValue = shadows.join(", ");
+---
+
+<div class="banner">
+  <h1 class="long-shadow"><slot/></h1>
+</div>
+
+<style define:vars={{ textShadowValue }}>
+  .banner {
+    background: #1a0836;
+    padding: 80px;
+    overflow: hidden;
+  }
+
+  .long-shadow {
+    font-family: sans-serif;
+    font-weight: 900;
+    font-size: 4.5rem;
+    line-height: 0.9;
+    color: #f4f4f4;
+    margin: 0;
+    text-shadow: var(--textShadowValue);
+  }
+</style>

@@ -10,7 +10,9 @@ import tailwindcss from "@tailwindcss/vite";
 //http://freibad-delligsen.de
 export default defineConfig({
   site: "http://freibad-delligsen.de",
-
+  prefetch: {
+    prefetchAll: true
+  },
   integrations: [
     sitemap({
       lastmod: new Date(),

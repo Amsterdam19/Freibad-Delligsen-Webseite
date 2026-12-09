@@ -1,4 +1,5 @@
 ---
+import Grid from "components/Grid.astro";
 import MainLayout from "../layouts/MainLayout.astro";
 import { Icon } from "astro-icon/components";
 ---
@@ -7,8 +8,8 @@ import { Icon } from "astro-icon/components";
     titel="Mitgliedschaft"
     description="Mitglied im Förderverein Freibad Delligsen beantragen"
 >
-    <div class="grid">
-        <h1>Mitgliedschaft</h1>
+<Grid titel="Mitgliedschaft" classes="grid-cols-[1fr]!">
+    <div class="max-w-200">
         <p>
             Werden Sie Mitglied im F&ouml;rderverein Freibad Delligsen e.V. und
             unterstützen Sie uns beim Erhalt des Delligser Freibades.
@@ -18,9 +19,9 @@ import { Icon } from "astro-icon/components";
             uns das Freibad Delligsen noch viele Jahre zu erhalten.
             <br /><br />
             Die Beitrittserklärung einschl. Jahresbeiträge und die Satzung erhalten
-            Sie hier als Download:
+            Sie hier als Download: 
         </p>
-        <div class="download card bg-base-100 box-s-5 items-center p-2">
+        <div class="download card bg-base-100 border border-neutral items-center p-2 mt-4">
             <Icon name="IcRoundDownload" />
             <ul>
                 <li>
@@ -42,6 +43,8 @@ import { Icon } from "astro-icon/components";
             </ul>
         </div>
     </div>
+
+        </Grid>
 </MainLayout>
 <style>
     h1 {

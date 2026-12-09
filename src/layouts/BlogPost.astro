@@ -6,6 +6,7 @@ import MainLayout from "./MainLayout.astro";
 import { Icon } from "astro-icon/components";
 import Back from "../components/Back.astro";
 import { slugify } from "js/utils";
+import BrutalButton from "components/BrutalButton.astro";
 
 type Props = CollectionEntry<"neues">["data"];
 
@@ -13,12 +14,13 @@ const { title, description, pubDate, updatedDate, src } =
   Astro.props;
 ---
 
-<MainLayout titel={title} description={description}>
-  <article>
+<MainLayout titel={title} description={description} animate={false}>
+  <article class="text-pretty">
     {src && <BlogImage src={src} alt={src} transition:name={slugify(title)+"-img"}/>}
 
-    <h1 class="title" transition:name={slugify(title)+"-title"}>{title}</h1>
-    <FormattedDate date={pubDate} transition:name={slugify(title)+"-date"}/>
+    <h1 class="p-6" transition:name={slugify(title)+"-title"}>{title}</h1>
+    <div class="flex flex-wrap gap-2 px-6 pb-4">
+      <FormattedDate date={pubDate} transition:name={slugify(title)+"-date"}/>
     {
       updatedDate && (
         <div class="last-updated-on">
@@ -26,44 +28,33 @@ const { title, description, pubDate, updatedDate, src } =
         </div>
       )
     }
-    <slot />
-    <div class="flex justify-end">
-      <a href="javascript:history.back()" role="button" class="btn btn-primary box-s-3"
-        >Zurück <Icon name="undo" class="h-6 w-6" /></a
-      >
+    </div>
+    <div class="px-6 py-4 grid gap-2 prose">
+    <slot/>
+    </div>
+    <div class="flex justify-end py-4 px-6">
+      <BrutalButton click="history.back()" classes="btn-primary">Zurück <Icon name="undo" class="h-6 w-6" /></BrutalButton>
     </div>
   </article>
 </MainLayout>
 <style>
-  .button {
-    display: flex;
-    justify-content: flex-end;
-  }
   .slot {
     text-align: justify;
   }
 
   article {
-    color: var(--text);
     display: grid;
     justify-content: center;
     max-width: 800px;
     width: 100%;
     height: fit-content;
-    gap: 30px;
     margin-inline: auto;
   }
-  h1 {
-    font-weight: 700;
-    margin-block: 1rem 0.5rem;
-    font-size: clamp(2rem, 0.7179rem + 4.1026vw, 4rem);
+  img {
+    border-radius: 0.25rem;
   }
-  @media screen and (max-width: 1050px) {
-    article {
-      gap: 20px;
-    }
-    main {
-      padding-top: 0;
-    }
+  h1 {
+    font-size: clamp(2rem, 0.7179rem + 4.1026vw, 4rem);
+    line-height: clamp(2rem, 0.7179rem + 4.1026vw, 4rem);
   }
 </style>

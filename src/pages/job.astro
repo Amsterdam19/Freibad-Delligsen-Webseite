@@ -1,22 +1,24 @@
 ---
+import Grid from "components/Grid.astro";
 import MainLayout from "../layouts/MainLayout.astro";
+import BrutalButton from "components/BrutalButton.astro";
 ---
 
 <MainLayout titel="Ferienjob" description="Ferienjob im Freibad Delligsen">
-    <div class="articleDiv">
-        <h1>Bock auf einen Ferienjob im Freibad?</h1>
+    <Grid titel="Bock auf einen Ferienjob im Freibad?" classes="grid-cols-[1fr]!">
+        <div class="max-w-200">
         <p>
             Das Freibad Delligsen sucht für die kommende Saison Badeaufsichten!
         </p>
-        <div class="card bg-base-100 box-s-5 p-4">
-            <h2 class="text-2xl">Voraussetzungen:</h2>
-            <ul class="list-disc">
+        <div class="card bg-base-100 border border-neutral p-4 my-8">
+            <h2 class="text-5xl">Voraussetzungen:</h2>
+            <ul class="list-disc ml-8">
                 <li>körperliche Fitness</li>
                 <li>≥18 Jahre</li>
                 <li>
                     aktueller Erste Hilfe Kurs <br />(nicht älter als zwei
                     Jahre) <br />
-                    <b>ODER</b>
+                    <b class="text-2xl">ODER</b>
                     <br />
                     DLRG Silber <br />
                     (kann auch mit unserer Unterstützung erworben werden)
@@ -30,80 +32,10 @@ import MainLayout from "../layouts/MainLayout.astro";
                 >foerderverein@freibad-delligsen.de</a
             >
         </p>
+        <div class="flex justify-end">
+                    <BrutalButton size="min-h-16 px-6" classes="btn-primary text-3xl!" url="/documents/ferienjob.jpeg">Flyer</BrutalButton>
 
-        <a class="buttonA box-s-3" href="/documents/ferienjob.jpeg"
-            ><span>Flyer</span></a
-        >
+        </div>
     </div>
+    </Grid>
 </MainLayout>
-<style>
-    .articleDiv {
-        display: grid;
-        gap: 2.5rem;
-        color: var(--text);
-        max-width: 800px;
-        margin-inline: auto;
-    }
-
-    h1 {
-        font-weight: 500;
-        margin-block: 1rem;
-        font-size: clamp(1.7rem, 1.4551rem + 1.3061vw, 2.5rem);
-    }
-    h2 {
-        font-weight: 500;
-        margin-bottom: 0.5rem;
-    }
-
-    p {
-        text-align: justify;
-    }
-    a {
-        color: var(--primary);
-    }
-    ul {
-        margin-left: 1.2rem;
-    }
-
-    #mail {
-        color: var(--accent);
-    }
-
-    .buttonA {
-        border-radius: var(--border-radius);
-        cursor: pointer;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-size: 24px;
-        height: 56px;
-        margin-bottom: 1rem;
-        margin-top: 1rem;
-        transition: all 0.5s;
-        width: 160px;
-        background-color: var(--primary);
-        text-decoration: none;
-        color: var(--text);
-    }
-    span {
-        font-weight: 700;
-        cursor: pointer;
-        transition: 0.3s;
-        text-align: center;
-        padding-left: 25px;
-    }
-    span::after {
-        content: "➜";
-        opacity: 0;
-        transition: 0.3s;
-        margin-left: 0.5rem;
-    }
-    .buttonA:hover span {
-        padding-right: 20px;
-    }
-
-    .buttonA:hover span:after {
-        opacity: 1;
-        right: 0;
-    }
-</style>

@@ -4,10 +4,14 @@ import Grid from "../components/Grid.astro";
 import MainLayout from "../layouts/MainLayout.astro";
 
 import { getCollection } from "astro:content";
+import NewCard from "components/Card/NewCard.astro";
 const preise = (await getCollection("preise")).sort(
     (a, b) => a.data.index - b.data.index,
 );
-console.log(preise[0].data.color);
+
+import priceData from '@content/preise/Preise.json';         // Import der Daten
+
+const sortedPrices = priceData.sort((a, b) => a.index - b.index);
 ---
 
 <MainLayout
@@ -15,7 +19,13 @@ console.log(preise[0].data.color);
     description="Eintrittspreise für Einzelkarten, Abendtarif und Jahreskarten"
 >
     <Grid titel="Eintrittspreise">
-        {
+        {sortedPrices.map((card) => (
+            <NewCard card={card}/>
+        ))}
+        
+    </Grid>
+    <!-- 
+    {
             preise.map((preis) => (
                 <PreiseCard
                     title={preis.data.title}
@@ -31,8 +41,7 @@ console.log(preise[0].data.color);
                     pos3_num={preis.data.pos3_num}
                 />
             ))
-        }
-    </Grid>
+        }-->
     <p class="h-12 text-right mt-4 flex gap-2 justify-end mt-20">
         <b>*</b><span class="text-left">
             Kinder und Jugendliche (ab 4 - 18 Jahre) oder Schüler*innen,

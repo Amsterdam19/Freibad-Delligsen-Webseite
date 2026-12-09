@@ -21,27 +21,72 @@ import ImageCard from "components/Card/ImageCard.astro";
 ---
 
 <MainLayout titel="Galerie" description="Bildergalerie">
-    <Grid titel="Galerie">
-
-
-        
-
+    <Grid titel="Galerie" classes="grid-cols-[1fr]!">
         <div class="image-mosaic">
-            <ImageCard img={Sprungturm} title="Sprungturm" id="strungturm" classes="card-tall card-wide"/>
-            <ImageCard img={Marathonschwimmen} title="Marathonschwimmen" id="marathonschwimmen" classes="card-tall"/>
-            <ImageCard img={ente} title="Badeente" id="ente" classes="card-wide"/>
-            <ImageCard img={Sprungturm2} title="Strungturm2" id="strungturm2" classes="card-tall"/>
-            <ImageCard img={Trabantentreffen} title="Trabantentreffen" id="trabantentreffen"/>
-            
-            <ImageCard img={Lichtkunst1} title="Lichtkunst1" id="lichtkunst1"/>
-            <ImageCard img={Volleyballplatz} title="Volleyballplatz" id="volleyballplatz" classes="card-tall card-wide"/>
-            
-            <ImageCard img={Sonnenuntergang} title="Sonnenuntergang" id="sonnenuntergang" classes="card-tall"/>
-            
-            <ImageCard img={Wasserpilz} title="Wasserpilz" id="Wasserpilz" classes="card-tall"/>
-            <ImageCard img={Lichtkunst2} title="Lichtkunst2" id="lichtkunst2"/>
-            <ImageCard img={Fußball} title="Fußballplatz" id="fußball" classes="card-wide"/>
-            <ImageCard img={Becken} title="Becken" id="becken" classes="card-wide"/>
+            <ImageCard
+                img={Sprungturm}
+                title="Sprungturm"
+                id="strungturm"
+                classes="card-tall card-wide"
+            />
+            <ImageCard
+                img={Marathonschwimmen}
+                title="Marathonschwimmen"
+                id="marathonschwimmen"
+                classes="card-tall"
+            />
+            <ImageCard
+                img={ente}
+                title="Badeente"
+                id="ente"
+                classes="card-wide"
+            />
+            <ImageCard
+                img={Sprungturm2}
+                title="Strungturm2"
+                id="strungturm2"
+                classes="card-tall"
+            />
+            <ImageCard
+                img={Trabantentreffen}
+                title="Trabantentreffen"
+                id="trabantentreffen"
+            />
+
+            <ImageCard img={Lichtkunst1} title="Lichtkunst1" id="lichtkunst1" />
+            <ImageCard
+                img={Volleyballplatz}
+                title="Volleyballplatz"
+                id="volleyballplatz"
+                classes="card-tall card-wide"
+            />
+
+            <ImageCard
+                img={Sonnenuntergang}
+                title="Sonnenuntergang"
+                id="sonnenuntergang"
+                classes="card-tall"
+            />
+
+            <ImageCard
+                img={Wasserpilz}
+                title="Wasserpilz"
+                id="Wasserpilz"
+                classes="card-tall"
+            />
+            <ImageCard img={Lichtkunst2} title="Lichtkunst2" id="lichtkunst2" />
+            <ImageCard
+                img={Fußball}
+                title="Fußballplatz"
+                id="fußball"
+                classes="card-wide"
+            />
+            <ImageCard
+                img={Becken}
+                title="Becken"
+                id="becken"
+                classes="card-wide"
+            />
         </div>
     </Grid>
 </MainLayout>

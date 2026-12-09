@@ -1,0 +1,35 @@
+[
+  {
+    "index": 0,
+    "title": "In der Schulzeit",
+    "color": "#00eb90",
+    "icon": "sun",
+    "badge_top": null,
+    "badge_bottom": null,
+    "content": [
+      {
+        "label": "Montag bis Freitag:",
+        "value": "15:00 - 20:00 Uhr"
+      },
+      {
+        "label": "Samstag und Sonntag sowie feiertags:",
+        "value": "10:00 - 20:00 Uhr"
+      }
+    ]
+  },
+  {
+    "index": 1,
+    "title": "In den Sommerferien",
+    "color": "#ff73a9",
+    "icon": "UilSunset",
+    "badge_top": null,
+    "badge_bottom": "Sommerferien Niedersachsen",
+    "badge_bottom_link": "https://www.schulferien.org/deutschland/ferien/sommer/niedersachsen/",
+    "content": [
+      {
+        "label": "Montag bis Sonntag sowie feiertags:",
+        "value": "10:00 - 20:00 Uhr"
+      }
+    ]
+  }
+]

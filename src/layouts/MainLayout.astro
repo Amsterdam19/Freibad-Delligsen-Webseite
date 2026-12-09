@@ -3,28 +3,26 @@
 import "../styles/global.css";
 
 //components
-import NavigationBar from "../components/Nav/NavigationBar.astro";
 import Footer from "../components/Footer.astro";
 
 import { ClientRouter, fade } from "astro:transitions";
-import NavigationBarMobile from "components/Nav/NavigationBarMobile.astro";
+import NewNavBar from "components/Nav/NewNavBar.astro";
 
-const anim = {
-  old: {
-    name: "fall-old",
-    duration: "0.4s",
-    easing: "ease-in",
+const fadeUpAnimation = {
+  forwards: {
+    old: {
+      name: "fadeUpOut",
+      duration: "0.6s",
+      easing: "cubic-bezier(0.35, 0, 0.35, 1)",
+      fillMode: "forwards",
+    },
+    new: {
+      name: "fadeUpIn",
+      duration: "0.6s",
+      easing: "cubic-bezier(0.35, 0, 0.35, 1)",
+      fillMode: "forwards",
+    },
   },
-  new: {
-    name: "fall-new",
-    duration: "0.4s",
-    easing: "ease-in",
-  },
-};
-
-const customTransition = {
-    forwards: anim,
-    backwards: anim,
 };
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -34,6 +32,7 @@ export interface Props {
     description: string;
     image?: string;
     classes?: string;
+    animate?: boolean;
 }
 
 const {
@@ -41,6 +40,7 @@ const {
     description,
     image = "../assets/images/Sprungturm2.jpg",
     classes,
+    animate = true,
 } = Astro.props;
 ---
 
@@ -50,7 +50,14 @@ const {
         <link rel="icon" type="image/svg+xml" href="/freibadicon.svg" />
         <link
             rel="preload"
-            href="/fonts/Work_Sans/WorkSans-VariableFont_wght.ttf"
+            href="/fonts/Karla/Karla-VariableFont_wght.ttf"
+            as="font"
+            type="font/ttf"
+            crossorigin="anonymous"
+        />
+        <link
+            rel="preload"
+            href="/fonts/League_Gothic/LeagueGothic-Regular-VariableFont_wdth.ttf"
             as="font"
             type="font/ttf"
             crossorigin="anonymous"
@@ -81,72 +88,65 @@ const {
         <meta property="twitter:description" content={description} />
         <meta property="twitter:image" content={new URL(image, Astro.url)} />
 
-        <!--Nav Script -->
-        <!-- <script src="../js/nav.js"></script> -->
-
         <ClientRouter />
 
         <!-- Analytics -->
         <script
-        src="https://cdn.telemetrydeck.com/websdk/telemetrydeck.min.js"
-        data-app-id="1F5C1629-58E5-40D3-8477-2E87A7DCE45C"
-        ></script>
+            src="https://cdn.telemetrydeck.com/websdk/telemetrydeck.min.js"
+            data-app-id="1F5C1629-58E5-40D3-8477-2E87A7DCE45C"></script>
     </head>
     <body>
         <div id="page-container" class="relative bg-base-200">
-            <div id="body-container" class:list={["z-10", "min-h-[73svh]", classes]}>
+            <div
+                id="body-container"
+                class:list={["z-10", "min-h-[73svh]", classes]}
+            >
                 <header class="dontPrint">
                     <div class="content-grid">
-                        <NavigationBarMobile />
-                        <slot name="landingLogo"/>
-                        <NavigationBar />
+                        <NewNavBar />
                     </div>
                 </header>
                 <!-- <main transition:animate={(Astro.url.pathname.includes("/neues/")) ? fade() : customTransition}>-->
-                <main transition:animate="fade">
-                    <div class="slot transition-fade content-grid">
+                <main transition:animate={animate ? fadeUpAnimation : "fade"}>
+                    <slot name="landingLogo" />
+                    <div class="slot content-grid mt-12">
                         <slot />
                     </div>
                 </main>
             </div>
-            <div class="dontPrint">
-                <Footer classes="invisible -z-10"/>
-                <Footer classes="fixed bottom-0"/>
+            <div transition:name="footer" class="dontPrint z-10">
+                <Footer />
             </div>
         </div>
         <script src="../js/app.js"></script>
         <style is:global>
-            @keyframes fall-old {
-              0% {
-                opacity: 1;
-                transform: translateY(0);
-              }
-              30% {
-                opacity: 0,2;
-              }
-              40% {
-                opacity: 0;
-              }
-              100% {
-                opacity: 0;
-                transform: translateY(50px);
-              }
+            @keyframes fadeUpIn {
+                0% {
+                    opacity: 0;
+                    transform: translateY(-15px);
+                }
+                33% {
+                    opacity: 0;
+                    transform: translateY(-20px);
+                }
+                100% {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
             }
-            @keyframes fall-new {
-              0% {
-                opacity: 0;
-                transform: translateY(-50px);
-              }
-              60% {
-                opacity: 0;
-              }
-              70% {
-                opacity: 0.2;
-              }
-              100% {
-                opacity: 1;
-                transform: translateY(0);
-              }
+
+            @keyframes fadeUpOut {
+                0% {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+                30% {
+                    opacity: 0;
+                }
+                100% {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
             }
 
             #page-container {

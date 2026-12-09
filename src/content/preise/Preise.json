@@ -1,0 +1,68 @@
+[
+  {
+    "index": 0,
+    "title": "Tageskarten",
+    "color": "#fcc704",
+    "icon": "sun",
+    "badge_top": null,
+    "badge_bottom": null,
+    "content": [
+      {
+        "label": "Erwachsene:",
+        "value": "3,50 €"
+      },
+      {
+        "label": "ermäßigt*:",
+        "value": "2,00 €"
+      },
+      {
+        "label": "Kinder unter 4 Jahren in Begleitung Erwachsener:",
+        "value": "frei"
+      }
+    ]
+  },
+  {
+    "index": 1,
+    "title": "Abendtarif",
+    "color": "#F44E1C",
+    "icon": "UilSunset",
+    "badge_top": "Ab 19 Uhr",
+    "badge_bottom": null,
+    "content": [
+      {
+        "label": "Erwachsene:",
+        "value": "2,00 €"
+      },
+      {
+        "label": "ermäßigt*:",
+        "value": "1,00 €"
+      },
+      {
+        "label": "Kinder unter 4 Jahren in Begleitung Erwachsener:",
+        "value": "frei"
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "title": "Jahreskarten**",
+    "color": "#3f5ef4",
+    "icon": "calendar",
+    "badge_top": null,
+    "badge_bottom": "**zzgl. 5€ Pfand / Transponder",
+    "content": [
+      {
+        "label": "Erwachsene:",
+        "value": "50,00 €"
+      },
+      {
+        "label": "ermäßigt*:",
+        "value": "30,00 €"
+      },
+      {
+        "label": "Familie mit Kindern (inklusive aller Kinder unter 18):",
+        "value": "100,00 €"
+      }
+    ]
+  }
+]

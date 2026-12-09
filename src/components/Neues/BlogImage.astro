@@ -1,5 +1,5 @@
 ---
-const { src, alt, width = 4, height = 3, radius =  "var(--border-radius)", classes, ...props} = Astro.props;
+const { src, alt, width = 4, height = 3, radius =  "var(--radius-box)", classes, ...props} = Astro.props;
 import { Image } from 'astro:assets';
 ---
 <Image
@@ -21,6 +21,6 @@ import { Image } from 'astro:assets';
         width: 100%;
         height: 100%;
         object-fit: cover;
-        border-radius: 0.8rem 0.8rem 0 0;
+        margin: 0;
     }
 </style>

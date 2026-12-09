@@ -22,7 +22,7 @@ const veranstaltungen = await Promise.all(
     titel="Veranstaltungen"
     description="Aktuelle Veranstaltungen der aktuellen Saison"
 >
-    <Grid titel="Veranstaltungen">
+    <Grid titel="Veranstaltungen" classes="grid-cols-[1fr]!">
         <ul class="timeline timeline-snap-icon max-md:timeline-compact timeline-vertical w-full">
             {veranstaltungen.map((veranstaltung, index) => (
                 <TermineItem
