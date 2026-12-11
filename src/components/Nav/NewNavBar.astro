@@ -77,9 +77,10 @@ const moreLinks = [
                     {
                         mainLinks.concat(moreLinks).map((link) => (
                             <li class="bg-base-100">
-                                <a
-                                    data-astro-prefetch
-                                    href={link.url}
+                                <button
+                                    popovertarget="mobile-popover"
+                                    popovertargetaction="hide"
+                                    onclick={"window.location.href = '"+link.url+"';"}
                                     class:list={[
                                         "p-4 rounded-none text-lg",
                                         currentPath?.[1] ===
@@ -88,7 +89,7 @@ const moreLinks = [
                                     ]}
                                 >
                                     {link.title}
-                                </a>
+                                </button>
                             </li>
                         ))
                     }
