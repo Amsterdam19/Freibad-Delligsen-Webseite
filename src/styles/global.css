@@ -70,7 +70,7 @@
   --filter-light-blue: brightness(0) saturate(100%) invert(90%) sepia(11%) saturate(420%) hue-rotate(166deg) brightness(100%) contrast(94%);
   --nav-shadow: 0 1px 10px 0 rgba(0, 0, 0, 0.3);
   --bg-color: var(--background);
-  --accent-color2: brown;
+  --accent-color2: oklch(100% 0.00011 271.152);
   --drop-filter: drop-shadow(0 0 1rem var(--main-color));
   --box-shaddow: inset 0 -120px 120px -120px black,
     inset 0 -120px 120px -100px black;
@@ -101,6 +101,8 @@
   --color-warning-content: oklch(17.834% 0.009 71.47);
   --color-error: oklch(70% 0.191 22.216);
   --color-error-content: oklch(14.618% 0.022 20.076);
+  --color-border: oklch(0% 0 0);
+  --color-hero: oklch(100% 0.00011 271.152);
   --radius-selector: 0.25rem;
   --radius-field: 0.25rem;
   --radius-box: 1.5rem;
@@ -110,11 +112,10 @@
   --depth: 0;
   --noise: 0;
 }
-
+/*
 @plugin "daisyui/theme" {
   name: "dracula";
   default: false;
-  prefersdark: true;
   color-scheme: "dark";
   --color-base-100: oklch(27% 0.041 260.031);
   --color-base-200: oklch(20% 0.042 265.755);
@@ -145,7 +146,46 @@
   --border: 1px;
   --depth: 0;
   --noise: 0;
+}*/
+
+
+@plugin "daisyui/theme" {
+  name: "dracula2";
+  default: false;
+  prefersdark: true;
+  color-scheme: "dark";
+  --color-base-100: #343a40;
+  --color-base-200: #212529;
+  --color-base-300: oklch(0% 0 0);
+  --color-base-content: oklch(98% 0.003 247.858);
+  --color-primary: #1a74e7;
+  --color-primary-content: oklch(97% 0.014 254.604);
+  --color-secondary: oklch(74.202% 0.148 301.883);
+  --color-secondary-content: oklch(14.84% 0.029 301.883);
+  --color-accent: #ad3a8b;
+  --color-accent-content: oklch(98% 0.003 247.858);
+  --color-neutral: #16191d;
+  --color-neutral-content: oklch(98% 0.003 247.858);
+  --color-info: oklch(88% 0.059 254.128);
+  --color-info-content: oklch(17.652% 0.018 212.846);
+  --color-success: #3aad5a;
+  --color-success-content: oklch(17.419% 0.043 148.024);
+  --color-warning: #fbbc04;
+  --color-warning-content: oklch(19.106% 0.026 112.757);
+  --color-error: #ea4337;
+  --color-error-content: oklch(13.644% 0.041 24.43);
+  --color-border: #adb5bd;
+  --color-hero: oklch(0% 0 0);
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
 }
+
 
 @theme {
   --breakpoint-2xl: 80rem;
@@ -265,7 +305,7 @@ svg {
 }
 
 article img {
-  @apply -mx-4 sm:mx-0 max-w-[calc(100%_+_2rem)] border border-neutral sm:max-w-full my-2 rounded-box ;
+  @apply -mx-4 sm:mx-0 max-w-[calc(100%_+_2rem)] border-2 border-(--color-border) sm:max-w-full my-2 rounded-box ;
 }
 article p:has(> img) {
   @apply md:px-8;

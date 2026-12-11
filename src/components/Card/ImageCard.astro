@@ -8,7 +8,7 @@ const optimizedImg = await getImage({src: img, format: 'avif'})
 ---
 
 <div
-    class:list={["card", "border", "border-neutral", "rounded-box", classes]}
+    class:list={["card", "border", "border-(--color-border)", "rounded-box", classes]}
     style={`background-image: url(${optimizedImg.src});`}
     onclick={`${id}.showModal()`}
 >

@@ -10,8 +10,8 @@ const next = currentPage < totalPage ? "" : "disabled";
 ---
 
 <nav aria-label="Blog pages">
-  <BrutalButton classes="hover:bg-accent hover:text-accent-content" disabled={prev === "disabled"} url={prevUrl} ><Icon name="IcRoundArrowBack" height="24" width="24" />Zurück</BrutalButton>
-  <BrutalButton classes="hover:bg-accent hover:text-accent-content" disabled={next === "disabled"} url={nextUrl} >Weiter<Icon name="IcRoundArrowForward" height="24" width="24" /></BrutalButton>
+  <BrutalButton classes="bg-base-100 hover:bg-accent hover:text-accent-content" disabled={prev === "disabled"} url={prevUrl} ><Icon name="IcRoundArrowBack" height="24" width="24" />Zurück</BrutalButton>
+  <BrutalButton classes="bg-base-100 hover:bg-accent hover:text-accent-content" disabled={next === "disabled"} url={nextUrl} >Weiter<Icon name="IcRoundArrowForward" height="24" width="24" /></BrutalButton>
 </nav>
 <p>Seite {currentPage} von {totalPage}</p>
 

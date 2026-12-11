@@ -31,7 +31,7 @@ const moreLinks = [
 ---
 
 <div
-    class="navbar bg-base-100 full-width flex! justify-between border-b border-black p-0 min-h-20 text-lg"
+    class="navbar bg-base-100 full-width flex! justify-between border-b border-(--color-border) p-0 min-h-20 text-lg"
 >
     <div class="navbar-start w-auto pr-2">
         <a
@@ -44,7 +44,7 @@ const moreLinks = [
     <div class="navbar-end w-auto h-full">
         <div class="flex lg:hidden h-full">
             <button
-                class="border-l border-neutral min-h-20 h-full content-center rounded-none hover:bg-accent hover:text-accent-content active:opacity-80 transition-opacity lg:hidden px-4"
+                class="border-l border-(--color-border) min-h-20 h-full content-center rounded-none hover:bg-error hover:text-error-content active:opacity-80 transition-opacity lg:hidden px-4"
                 id="mobileBtn"
                 popovertarget="mobile-popover"
                 style="anchor-name:--mobile-anchor"
@@ -74,7 +74,7 @@ const moreLinks = [
                 style="position-anchor:--mobile-anchor"
             >
                 <ul
-                    class="w-svw md:max-w-100 text-lg! border border-t-0 border-neutral bg-neutral grid gap-px rounded-none"
+                    class="w-svw md:max-w-100 text-lg! border border-t-0 border-(--color-border) bg-neutral grid gap-px rounded-none"
                 >
                     {
                         mainLinks.concat(moreLinks).map((link) => (
@@ -120,11 +120,11 @@ const moreLinks = [
             <li class="h-full grid content-center">
                 <details>
                     <summary
-                        class="border-l border-neutral min-h-20 h-full content-center rounded-none hover:bg-accent hover:text-accent-content active:opacity-90"
+                        class="border-l border-(--color-border) min-h-20 h-full content-center rounded-none hover:bg-error hover:text-error-content active:opacity-90"
                         >Mehr</summary
                     >
                     <ul
-                        class="bg-neutral z-1 p-0 mt-px border-x border-b border-neutral rounded-t-none grid gap-px rounded-none"
+                        class="bg-neutral z-1 p-0 mt-px border-x border-b border-(--color-border) rounded-t-none grid gap-px rounded-none"
                     >
                         {
                             moreLinks.map((link) => (
@@ -149,7 +149,7 @@ const moreLinks = [
             </li>
         </ul>
         <a
-            class="h-full bg-neutral text-neutral-content hover:bg-accent hover:text-accent-content transition-colors content-center px-4 text-center"
+            class="h-full bg-neutral text-neutral-content hover:bg-error hover:text-error-content transition-colors content-center px-4 text-center border-l border-(--color-border)"
             href="/mitglied/">Mitglied werden</a
         >
     </div>
@@ -250,7 +250,7 @@ const moreLinks = [
         stroke-dashoffset: -64px;
     }
     #mobileBtn:has(+ #mobile-popover:popover-open) {
-        color: var(--color-accent-content);
-        background-color: var(--color-accent);
+        color: var(--color-error-content);
+        background-color: var(--color-error);
     }
 </style>
