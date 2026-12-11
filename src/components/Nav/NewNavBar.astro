@@ -1,4 +1,6 @@
 ---
+import { navigate } from "astro:transitions/client";
+
 const pathname = new URL(Astro.request.url).pathname;
 const currentPath = pathname.split("/");
 
@@ -77,10 +79,8 @@ const moreLinks = [
                     {
                         mainLinks.concat(moreLinks).map((link) => (
                             <li class="bg-base-100">
-                                <button
-                                    popovertarget="mobile-popover"
-                                    popovertargetaction="hide"
-                                    onclick={"window.location.href = '"+link.url+"';"}
+                                <a
+                                    href={link.url}
                                     class:list={[
                                         "p-4 rounded-none text-lg",
                                         currentPath?.[1] ===
@@ -89,7 +89,7 @@ const moreLinks = [
                                     ]}
                                 >
                                     {link.title}
-                                </button>
+                                </a>
                             </li>
                         ))
                     }
@@ -154,6 +154,18 @@ const moreLinks = [
         >
     </div>
 </div>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    const link = target.closest('[popover] a');
+    
+    if (link) {
+      const popover = link.closest('[popover]') as HTMLElement;
+      popover?.hidePopover();
+    }
+  });
+</script>
 
 <style>
     .navbar a {
