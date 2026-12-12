@@ -148,3 +148,47 @@ function init() {
 }
 init();
 document.addEventListener("astro:after-swap", init);
+
+
+      const progress = document.getElementById('page-progress');
+      let interval;
+      let showTimeout;
+
+      // 1. Startet beim Klick auf einen Link
+      document.addEventListener('astro:before-preparation', () => {
+        if (!progress) return;
+
+        // Vorherige Timer bereinigen
+        clearTimeout(showTimeout);
+        clearInterval(interval);
+
+        // Erst nach 200 ms einblenden und starten
+        showTimeout = window.setTimeout(() => {
+          progress.value = 10;
+          progress.classList.remove('opacity-0');
+
+          interval = window.setInterval(() => {
+            if (progress.value < 90) {
+              progress.value += (90 - progress.value) * 0.1;
+            }
+          }, 100);
+        }, 200);
+      });
+      // 2. Endet, sobald die neue Seite geladen und ausgetauscht wurde
+      document.addEventListener('astro:after-swap', () => {
+        if (!progress) return;
+
+        // Timer abbrechen, falls die Seite in unter 150 ms geladen wurde
+        clearTimeout(showTimeout);
+        clearInterval(interval);
+
+        // Nur auf 100% animieren, wenn die Bar überhaupt sichtbar wurde
+        if (!progress.classList.contains('opacity-0')) {
+          progress.value = 100;
+
+          setTimeout(() => {
+            progress.classList.add('opacity-0');
+            progress.value = 0;
+          }, 200);
+        }
+      });

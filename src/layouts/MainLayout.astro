@@ -9,20 +9,20 @@ import { ClientRouter, fade } from "astro:transitions";
 import NewNavBar from "components/Nav/NewNavBar.astro";
 
 const fadeUpAnimation = {
-  forwards: {
-    old: {
-      name: "fadeUpOut",
-      duration: "0.6s",
-      easing: "cubic-bezier(0.35, 0, 0.35, 1)",
-      fillMode: "forwards",
+    forwards: {
+        old: {
+            name: "fadeUpOut",
+            duration: "0.6s",
+            easing: "cubic-bezier(0.35, 0, 0.35, 1)",
+            fillMode: "forwards",
+        },
+        new: {
+            name: "fadeUpIn",
+            duration: "0.6s",
+            easing: "cubic-bezier(0.35, 0, 0.35, 1)",
+            fillMode: "forwards",
+        },
     },
-    new: {
-      name: "fadeUpIn",
-      duration: "0.6s",
-      easing: "cubic-bezier(0.35, 0, 0.35, 1)",
-      fillMode: "forwards",
-    },
-  },
 };
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -42,6 +42,9 @@ const {
     classes,
     animate = true,
 } = Astro.props;
+
+const pathname = new URL(Astro.request.url).pathname;
+const currentPath = pathname.split("/");
 ---
 
 <html lang="de" style="background-color: var(--background);">
@@ -93,7 +96,8 @@ const {
         <!-- Analytics -->
         <script
             src="https://cdn.telemetrydeck.com/websdk/telemetrydeck.min.js"
-            data-app-id="1F5C1629-58E5-40D3-8477-2E87A7DCE45C"></script>
+            data-app-id="1F5C1629-58E5-40D3-8477-2E87A7DCE45C"
+        ></script>
     </head>
     <body>
         <div id="page-container" class="relative bg-base-200">
@@ -104,6 +108,14 @@ const {
                 <header class="dontPrint">
                     <div class="content-grid">
                         <NewNavBar />
+                        <progress
+                            aria-hidden="true"
+                            transition:persist
+                            id="page-progress"
+                            class="progress w-full opacity-0 gradient-progress rounded-none full-width bg-transparent"
+                            value="0"
+                            max="100"
+                        ></progress>
                     </div>
                 </header>
                 <!-- <main transition:animate={(Astro.url.pathname.includes("/neues/")) ? fade() : customTransition}>-->
@@ -159,24 +171,81 @@ const {
                 width: 100%;
             }
             #body-container {
-                background-color: var(--background);
+                background-color: var(--color-base-200);
                 padding-bottom: 2rem;
                 border-radius: 0 0 1rem 1rem;
             }
-            /* Define a transition duration during page visits */
-            html.is-changing .transition-fade {
-                transition: opacity 0.25s;
-                opacity: 1;
-            }
+            /* Define a transition duration during page visits
+                  html.is-changing .transition-fade {
+                      transition: opacity 0.25s;
+                      opacity: 1;
+                  }*/
 
-            /* Define the styles for the unloaded pages */
-            html.is-animating .transition-fade {
-                opacity: 0;
-            }
+            /* Define the styles for the unloaded pages
+                  html.is-animating .transition-fade {
+                      opacity: 0;
+                  }*/
 
             @media print {
                 .dontPrint {
                     display: none;
+                }
+            }
+
+            .gradient-progress {
+                height: 0.25rem;
+                transition:
+                    inline-size 0.3s,
+                    opacity 0.3s;
+            }
+
+            prefers .gradient-progress::-webkit-progress-value {
+                background: linear-gradient(
+                    90deg,
+                    var(--color-primary),
+                    var(--color-success),
+                    var(--color-warning),
+                    var(--color-error),
+                    var(--color-accent),
+                    var(--color-primary)
+                );
+                background-size: 200% 100%;
+                animation: progress-shimmer 1.5s linear infinite;
+                transition: width 0.15s ease;
+                border-radius: 0 var(--radius-box) var(--radius-box) 0;
+            }
+
+            /* Firefox */
+            .gradient-progress::-moz-progress-bar {
+                background: linear-gradient(
+                    90deg,
+                    var(--color-primary),
+                    var(--color-success),
+                    var(--color-warning),
+                    var(--color-error),
+                    var(--color-accent),
+                    var(--color-primary)
+                );
+                background-size: 200% 100%;
+                animation: progress-shimmer 1.5s linear infinite;
+                border-radius: 0 var(--radius-box) var(--radius-box) 0;
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .gradient-progress::-webkit-progress-value,
+                .gradient-progress::-moz-progress-bar {
+                    animation: none;
+                    transition: none;
+                    background: var(--color-primary);
+                }   
+            }
+
+            @keyframes progress-shimmer {
+                0% {
+                    background-position: 100% 0;
+                }
+                100% {
+                    background-position: -100% 0;
                 }
             }
         </style>
